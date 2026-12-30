@@ -1,0 +1,17 @@
+{
+  "atualizado_em": "2026-12-28",
+  "vigente_desde": "2026-10-01",
+  "confianca": "media",
+  "fontes": [
+    { "nome": "Central do Varejo (cita Central do Vendedor Shopee)", "url": "https://centraldovarejo.com.br/como-vender-na-shopee-em-2026-e-quanto-custa-por-venda/", "data": "2026-10-21" }
+  ],
+  "faixas": [
+    { "ate": 79.99, "comissao": 0.20, "fixa": 4.5 },
+    { "ate": 99.99, "comissao": 0.14, "fixa": 16 },
+    { "ate": 199.99, "comissao": 0.14, "fixa": 20 },
+    { "ate": null, "comissao": 0.14, "fixa": 26 }
+  ],
+  "cpf_extra_por_item": 3,
+  "item_baixo": { "abaixo": 8, "fixa_pct": 0.5 },
+  "aviso": "Valores de vendedor CNPJ. Para CPF, fontes divergem sobre o adicional de R$ 3 por item (alguns dizem que só vale acima de 450 pedidos em 90 dias). Confirme na Central do Vendedor."
+}

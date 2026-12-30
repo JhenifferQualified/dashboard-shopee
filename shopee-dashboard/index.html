@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Dashboard Shopee · Margem, Taxas e Compra</title>
+<link rel="stylesheet" href="css/style.css">
+</head><body><main class="w">
+<header><h1>Dashboard Shopee</h1><p class="sub">Margem, taxas por faixa de preço, simulador de compra e diagnóstico automático.</p></header>
+<div id="banner" class="c" role="status"></div>
+
+<section class="c"><h2>1 · Premissas</h2><div class="g g5">
+<div class="sp2"><label for="nicho">Nicho (identificação)</label><input id="nicho" data-p="nicho" type="text"></div>
+<div><label for="vendedor">Vendedor</label><select id="vendedor" data-p="vendedor"><option>CNPJ</option><option>CPF</option></select></div>
+<div><label for="imposto">Imposto sobre venda (%)</label><input id="imposto" data-p="imposto" data-pct type="number" step="0.5" min="0"></div>
+<div><label for="devolucao">Devolução/extravio (%)</label><input id="devolucao" data-p="devolucao" data-pct type="number" step="0.5" min="0"></div>
+<div><label for="quebra">Perda/quebra do estoque (%)</label><input id="quebra" data-p="quebra" data-pct type="number" step="0.5" min="0"></div>
+<div><label for="alvo">Margem-alvo (%)</label><input id="alvo" data-p="alvo" data-pct type="number" step="1" min="0"></div>
+</div><p class="note">As taxas da Shopee (comissão e taxa fixa por faixa de preço) vêm de <code>data/taxas.json</code>, atualizado automaticamente. Imposto: MEI ≈ 0% por venda; Simples = alíquota efetiva do seu anexo.</p></section>
+
+<section class="c"><h2>2 · Produtos / kits</h2><div class="ov"><table class="t" id="kt"></table></div>
+<div class="bar"><button class="s" id="add">+ Adicionar kit</button><button class="s" id="exp">Exportar JSON</button><button class="s" id="csv">Exportar CSV</button><label class="btn s">Importar JSON<input id="imp" type="file" accept="application/json" hidden></label><button class="s" id="rst">Restaurar padrão</button></div>
+<p class="note">“Extra” = frete de compra/importação por kit. Frete = quanto você paga por envio. ROI = lucro ÷ (fornecedor + extra + embalagem + frete).</p></section>
+
+<section class="c"><label for="kit">Kit em análise</label><select id="kit"></select></section>
+<div class="g g2">
+<section class="c"><h2>3 · Ganho líquido por kit</h2><div id="wf"></div><p>Situação: <span id="tag" class="tag"></span></p><p class="note" id="faixa"></p></section>
+<section class="c"><h2>Indicadores</h2><div class="g g2" id="kpi"></div></section></div>
+
+<section class="c"><h2>Diagnóstico automático</h2><ul id="dx"></ul></section>
+<section class="c"><h2>4 · Lucro por preço de venda (degraus da Shopee)</h2><div id="chart" class="ov"></div>
+<h2 class="mt">Sensibilidade da margem (preço × custo do fornecedor)</h2><div class="ov"><table class="t" id="sens"></table></div></section>
+
+<section class="c"><h2>5 · Simulador de compra</h2>
+<div class="g g4"><div><label for="qtd">Kits a comprar</label><input id="qtd" data-p="qtd" type="number" min="1" step="1"></div>
+<div><label for="giro">% que vou vender</label><input id="giro" data-p="giro" data-pct type="number" min="1" max="100" step="1"></div></div>
+<div class="g g4 mt" id="sim"></div>
+<h2 class="mt">Cenários</h2><div class="ov"><table class="t" id="sc"></table></div>
+<p class="note">Valor esperado = pessimista 25% + base 50% + otimista 25%. Pessimista: preço −10% e giro ×0,7. Otimista: preço +5% e giro 100%.</p></section>
+
+<section class="c"><h2>6 · Escala mensal</h2><div class="ov"><table class="t" id="sl"></table></div></section>
+<section class="c"><h2>7 · Fornecedores</h2><div class="g g2" id="sup"></div></section>
+<footer class="note">Ferramenta de apoio à decisão, não substitui contador. Taxas: <span id="fontes"></span></footer>
+</main><script type="module" src="js/app.js"></script></body></html>
